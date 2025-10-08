@@ -1,0 +1,647 @@
+/* 朝の身支度支援アプリ - スタイルシート */
+/* Morning Routine Support App - Stylesheet */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* ヘッダー */
+.app-header {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.app-title {
+    flex: 1;
+}
+
+.title-jp {
+    display: block;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #4a5568;
+    margin-bottom: 4px;
+}
+
+.title-en {
+    display: block;
+    font-size: 0.9em;
+    font-weight: 400;
+    color: #718096;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 12px;
+    background: #4299e1;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+}
+
+.control-btn:hover {
+    background: #3182ce;
+    transform: translateY(-2px);
+}
+
+.voice-enabled {
+    background: #48bb78;
+}
+
+.voice-enabled:hover {
+    background: #38a169;
+}
+
+/* 進行状況 */
+.progress-section {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.progress-info {
+    text-align: center;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 12px;
+    font-size: 1.1em;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #48bb78, #38a169);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+/* タスクリスト */
+.tasks-container {
+    margin-bottom: 20px;
+}
+
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.task-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.task-card.completed {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+}
+
+.task-card.active {
+    background: linear-gradient(135deg, #4299e1, #3182ce);
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+.task-card.waiting {
+    background: #f7fafc;
+    color: #718096;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.task-icon {
+    font-size: 2.5em;
+    min-width: 60px;
+    text-align: center;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-name-jp {
+    font-size: 0.9em;
+    opacity: 0.8;
+    margin-bottom: 4px;
+}
+
+.task-name-en {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.task-description {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.task-action {
+    min-width: 100px;
+    text-align: center;
+}
+
+.start-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #f6ad55;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1em;
+}
+
+.start-btn:hover {
+    background: #ed8936;
+    transform: scale(1.05);
+}
+
+.status-text {
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.status-completed {
+    color: #48bb78;
+}
+
+.status-waiting {
+    color: #a0aec0;
+}
+
+/* ゲームセクション */
+.game-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-btn {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(240, 147, 251, 0.4);
+}
+
+.game-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(240, 147, 251, 0.6);
+}
+
+/* 完了画面 */
+.completion-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.completion-content {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.completion-title {
+    font-size: 2em;
+    margin-bottom: 16px;
+    color: #4a5568;
+}
+
+.completion-message {
+    font-size: 1.1em;
+    color: #718096;
+    margin-bottom: 24px;
+}
+
+.completion-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #4299e1;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #718096;
+}
+
+.restart-btn {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+}
+
+/* ミニゲーム */
+.mini-game {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-header {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.game-info {
+    display: flex;
+    gap: 24px;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.exit-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #e74c3c;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.exit-btn:hover {
+    background: #c0392b;
+}
+
+.game-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-canvas {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(180deg, #87ceeb 0%, #98fb98 100%);
+}
+
+.player {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.coin {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: #ffd700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    animation: coinFloat 2s ease-in-out infinite;
+}
+
+@keyframes coinFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.game-controls {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    text-align: center;
+}
+
+.controls-instruction {
+    color: white;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.control-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.move-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1em;
+}
+
+.move-btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.move-btn:nth-child(1) { grid-column: 1; grid-row: 2; }
+.move-btn:nth-child(2) { grid-column: 2; grid-row: 1; }
+.move-btn:nth-child(3) { grid-column: 3; grid-row: 2; }
+.move-btn:nth-child(4) { grid-column: 2; grid-row: 2; }
+
+/* 音声ガイド */
+.voice-guide {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    z-index: 1001;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.voice-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.voice-icon {
+    font-size: 1.2em;
+}
+
+.voice-text {
+    font-weight: 500;
+}
+
+/* タスクダイアログ */
+.task-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.dialog-content {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    animation: slideUp 0.3s ease;
+}
+
+.task-info {
+    margin-bottom: 32px;
+}
+
+.task-icon {
+    font-size: 4em;
+    margin-bottom: 16px;
+}
+
+.task-title {
+    font-size: 1.5em;
+    margin-bottom: 12px;
+    color: #4a5568;
+}
+
+.task-description {
+    color: #718096;
+    line-height: 1.5;
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.complete-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #48bb78;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1em;
+}
+
+.complete-btn:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    padding: 12px 24px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: transparent;
+    color: #718096;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1em;
+}
+
+.cancel-btn:hover {
+    border-color: #cbd5e0;
+    background: #f7fafc;
+}
+
+/* オーバーレイ */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+/* ユーティリティ */
+.hidden {
+    display: none !important;
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 16px;
+    }
+    
+    .app-header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+    
+    .task-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .completion-stats {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .dialog-actions {
+        flex-direction: column;
+    }
+    
+    .control-buttons {
+        max-width: 250px;
+    }
+}

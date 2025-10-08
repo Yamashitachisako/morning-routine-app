@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=3.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="朝の身支度アプリ">
+    <meta name="theme-color" content="#667eea">
+    <title>朝の身支度支援アプリ / Morning Routine Support App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ヘッダー -->
+        <header class="app-header">
+            <h1 class="app-title">
+                <span class="title-jp">朝の身支度支援アプリ</span>
+                <span class="title-en">Morning Routine Support App</span>
+            </h1>
+            <div class="header-controls">
+                <button id="langToggle" class="control-btn">
+                    <span id="langText">English</span>
+                </button>
+                <button id="voiceToggle" class="control-btn voice-enabled">
+                    <span id="voiceIcon">🔊</span>
+                    <span id="voiceText">ON</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 進行状況 -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span id="progressText">Progress: 0/6 ⭐0 stars</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- タスクリスト -->
+        <main class="tasks-container">
+            <div id="tasksList" class="tasks-list">
+                <!-- タスクカードがここに動的に生成されます -->
+            </div>
+        </main>
+
+        <!-- ミニゲーム完了ボタン -->
+        <div id="gameSection" class="game-section hidden">
+            <button id="startGameBtn" class="game-btn">
+                🎮 <span data-jp="ごほうびミニゲーム" data-en="Reward Mini Game">ごほうびミニゲーム</span>
+            </button>
+        </div>
+
+        <!-- 完了画面 -->
+        <div id="completionScreen" class="completion-screen hidden">
+            <div class="completion-content">
+                <h2 class="completion-title">
+                    🎉 <span data-jp="おめでとうございます！" data-en="Congratulations!">おめでとうございます！</span>
+                </h2>
+                <p class="completion-message">
+                    <span data-jp="すべての朝の身支度が完了しました！" data-en="All morning routine tasks completed!">すべての朝の身支度が完了しました！</span>
+                </p>
+                <div class="completion-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalStars">6</span>
+                        <span class="stat-label">⭐ Stars</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="gameScore">0</span>
+                        <span class="stat-label">🪙 Coins</span>
+                    </div>
+                </div>
+                <button id="restartBtn" class="restart-btn">
+                    <span data-jp="もう一度始める" data-en="Start Again">もう一度始める</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ミニゲーム画面 -->
+    <div id="miniGame" class="mini-game hidden">
+        <div class="game-header">
+            <div class="game-info">
+                <span id="gameCoins">Coins: 0</span>
+                <span id="gameTimer">Time: 30</span>
+            </div>
+            <button id="exitGame" class="exit-btn">Exit</button>
+        </div>
+        <div class="game-area">
+            <div id="gameCanvas" class="game-canvas">
+                <div id="player" class="player">😊</div>
+                <div id="coinsContainer" class="coins-container"></div>
+            </div>
+        </div>
+        <div class="game-controls">
+            <p class="controls-instruction">
+                <span data-jp="矢印キーまたはボタンでプレイヤーを動かしてコインを集めよう！" data-en="Use arrow keys or buttons to move player and collect coins!">矢印キーまたはボタンでプレイヤーを動かしてコインを集めよう！</span>
+            </p>
+            <div class="control-buttons">
+                <button id="moveLeft" class="move-btn">⬅️ Left</button>
+                <button id="moveUp" class="move-btn">⬆️ Up</button>
+                <button id="moveRight" class="move-btn">➡️ Right</button>
+                <button id="moveDown" class="move-btn">⬇️ Down</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音声ガイド表示 -->
+    <div id="voiceGuide" class="voice-guide hidden">
+        <div class="voice-content">
+            <span class="voice-icon">🔊</span>
+            <span id="voiceText" class="voice-text"></span>
+        </div>
+    </div>
+
+    <!-- タスクダイアログ -->
+    <div id="taskDialog" class="task-dialog hidden">
+        <div class="dialog-content">
+            <div class="task-info">
+                <div id="taskIcon" class="task-icon">😴➡️😊</div>
+                <h3 id="taskTitle" class="task-title">起きる / Wake Up</h3>
+                <p id="taskDescription" class="task-description">ベッドから起きて、おはようと言う</p>
+            </div>
+            <div class="dialog-actions">
+                <button id="completeTask" class="complete-btn">
+                    ✅ <span data-jp="完了" data-en="Completed">完了</span>
+                </button>
+                <button id="cancelTask" class="cancel-btn">
+                    <span data-jp="キャンセル" data-en="Cancel">キャンセル</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- オーバーレイ -->
+    <div id="overlay" class="overlay hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
